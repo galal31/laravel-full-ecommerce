@@ -6,10 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Notifications\AdminResetPasswordNotification;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class Admin extends Authenticatable
 {
-    use Notifiable;
+    use HasApiTokens, Notifiable;
     protected $fillable = ['name','email','password','role_id'];
     // عملنا اوفر رايت علي الفنكشن ال في ال تريت عشان نخلي الداله تستخدم كلاس الاشعارات الجديد
     // AdminResetPasswordNotification 
